@@ -98,11 +98,12 @@ function Section({ title, children, defaultOpen = true }: { title: string; child
 function usePropsUpdater<T extends Record<string, unknown>>(section: PageComponent) {
   const updateSection = useBuilderStore(s => s.updateSection);
   const update = (partial: Partial<T>) => {
+    const currentProps = (section as unknown as { props: Record<string, unknown> }).props;
     updateSection(section.id, {
-      props: { ...(section as { props: T }).props, ...partial },
-    } as Partial<PageComponent>);
+      props: { ...currentProps, ...partial },
+    } as unknown as Partial<PageComponent>);
   };
-  return { props: (section as { props: T }).props as T, update };
+  return { props: (section as unknown as { props: T }).props, update };
 }
 
 // ─── Per-component editors ────────────────────────────────────────────────────
